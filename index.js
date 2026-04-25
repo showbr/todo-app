@@ -1,0 +1,54 @@
+import { Command } from 'commander';
+
+const program = new Command();
+
+program
+    .name("todo-app")
+    .description("Simple command-line interface todo application")
+    .version("1.0.0");
+
+program.command("add")
+    .description("Add an item into the todo list")
+    .argument("<itemName>", "item name to be added")
+    .option("-d, --description <description>", "description to be appended to the item")
+    .action((item, options) => {
+        console.log(item, options);
+    });
+
+program.command("list")
+    .description("List all the items of the todo list")
+    .action(() => {
+        console.log("aa");
+    });
+
+program.command("remove")
+    .description("Remove an item from the todo list")
+    .argument("<itemId>", "id of the item to be removed")
+    .action((itemId) => {
+        console.log(itemId);
+    });
+
+program.command("done")
+    .description("Complete a task from the list")
+    .argument("<itemId>", "id of the item to be completed")
+    .action((itemId) => {
+        console.log(itemId);
+    });
+
+program.command("undone")
+    .description("Remove the completion status of a task")
+    .argument("<itemId>", "id of the item to be uncompleted")
+    .action((itemId) => {
+        console.log(itemId);
+    });
+
+program.command("edit")
+    .description("Edit the parameters of the task selected")
+    .argument("<itemId>", "id of the item to be edited")
+    .option("-n, --name <name>", "new item name to be added")
+    .option("-d, --description <description>", "new item description to be edited")
+    .action((itemId, options) => {
+        console.log(itemId, options);
+    });
+
+program.parse();
