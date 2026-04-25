@@ -1,10 +1,11 @@
 import { readTodo, writeTodo } from "../storage.js";
+import { isEmpty } from "../utils.js";
 
 export async function changeStatus(id, completed) {
     try {
         const todoList = await readTodo();
 
-        if (Object.keys(todoList).length !== 0) {
+        if (!isEmpty(todoList)) {
             const todo = todoList[id];
             let statusChanged;
             if (todo) {

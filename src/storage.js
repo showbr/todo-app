@@ -15,6 +15,9 @@ export async function readTodo() {
             console.log(`File created at ${path.relative(__dirname, filePath)}`);
             return {};
         }
+        else if (e instanceof SyntaxError) {
+            throw new Error("Todo file is corrupted. Please fix or delete it.");
+        }
         else {
             throw new Error(`An unexpected error has happened: ${e})`);
         }

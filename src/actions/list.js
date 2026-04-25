@@ -1,4 +1,5 @@
 import { readTodo } from "../storage.js";
+import { isEmpty } from "../utils.js";
 
 const indentation = "    ";
 
@@ -6,7 +7,7 @@ export async function listTodos(searchId) {
     try {
         const todoList = await readTodo();
 
-        if (Object.keys(todoList).length !== 0) {
+        if (!isEmpty(todoList)) {
             if (searchId) {
                 printTodoById(todoList, searchId);
                 return;

@@ -1,6 +1,6 @@
 import { readTodo, writeTodo } from "../storage.js";
 
-export async function todoAdd(name, description) {
+export async function addTask(name, description) {
     try {
         const todoList = await readTodo();
         const newId = findNextId(todoList);
