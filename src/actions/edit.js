@@ -13,12 +13,14 @@ export async function editTask(id, name, description) {
                 if (name === "") {
                     console.error("Name cannot be empty.");
                 } else if (name) {
-                    todoList[id].name = name;
+                    console.log(`Name changing from ${todo.name} --> ${name}`);
+                    todo.name = name;
                     changed = true;
                 }
 
                 if (description !== undefined) {
-                    todoList[id].description = description || null;
+                    console.log(`Description changing from ${todo.description || "(empty)"} --> ${description || "(empty)"}`);
+                    todo.description = description || null;
                     changed = true;
                 }
 
