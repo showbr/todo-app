@@ -1,4 +1,5 @@
 import { Command } from 'commander';
+import {todoAdd} from "./src/actions/add.js";
 
 const program = new Command();
 
@@ -11,8 +12,9 @@ program.command("add")
     .description("Add an item into the todo list")
     .argument("<itemName>", "item name to be added")
     .option("-d, --description <description>", "description to be appended to the item")
-    .action((item, options) => {
-        console.log(item, options);
+    .action(async (item, options) => {
+        await todoAdd(item, options.description);
+        console.log(`New task added: ${item}`);
     });
 
 program.command("list")
