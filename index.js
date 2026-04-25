@@ -4,6 +4,7 @@ import { listTodos } from "./src/actions/list.js";
 import { removeTask } from "./src/actions/remove.js";
 import { changeStatus } from "./src/actions/status.js";
 import { editTask } from "./src/actions/edit.js";
+import {checkStats} from "./src/actions/stats.js";
 
 const program = new Command();
 
@@ -57,5 +58,11 @@ program.command("edit")
     .action(async (itemId, options) => {
         await editTask(itemId, options.name, options.description);
     });
+
+program.command("stats")
+    .description("Check the stats of all the tasks (total, pending and completed)")
+    .action(async () => {
+        await checkStats();
+    })
 
 program.parse();
