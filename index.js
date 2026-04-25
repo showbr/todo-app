@@ -4,7 +4,8 @@ import { listTodos } from "./src/actions/list.js";
 import { removeTask } from "./src/actions/remove.js";
 import { changeStatus } from "./src/actions/status.js";
 import { editTask } from "./src/actions/edit.js";
-import {checkStats} from "./src/actions/stats.js";
+import { checkStats } from "./src/actions/stats.js";
+import { clearTasks } from "./src/actions/clear.js";
 
 const program = new Command();
 
@@ -63,6 +64,12 @@ program.command("stats")
     .description("Check the stats of all the tasks (total, pending and completed)")
     .action(async () => {
         await checkStats();
+    })
+
+program.command("clear")
+    .description("Remove all the completed tasks")
+    .action(async () => {
+        await clearTasks();
     })
 
 program.parse();
