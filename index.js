@@ -3,6 +3,7 @@ import {todoAdd} from "./src/actions/add.js";
 import {listTodos} from "./src/actions/list.js";
 import {removeTask} from "./src/actions/remove.js";
 import {changeStatus} from "./src/actions/status.js";
+import {editTask} from "./src/actions/edit.js";
 
 const program = new Command();
 
@@ -53,8 +54,8 @@ program.command("edit")
     .argument("<itemId>", "id of the item to be edited")
     .option("-n, --name <name>", "new item name to be added")
     .option("-d, --description <description>", "new item description to be edited")
-    .action((itemId, options) => {
-        console.log(itemId, options);
+    .action(async(itemId, options) => {
+        await editTask(itemId, options.name, options.description);
     });
 
 program.parse();
