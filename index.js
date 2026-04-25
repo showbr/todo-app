@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import {todoAdd} from "./src/actions/add.js";
 import {listTodos} from "./src/actions/list.js";
+import {removeTask} from "./src/actions/remove.js";
 
 const program = new Command();
 
@@ -28,8 +29,8 @@ program.command("list")
 program.command("remove")
     .description("Remove an item from the todo list")
     .argument("<itemId>", "id of the item to be removed")
-    .action((itemId) => {
-        console.log(itemId);
+    .action(async (itemId) => {
+        await removeTask(itemId);
     });
 
 program.command("done")

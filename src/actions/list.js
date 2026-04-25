@@ -14,7 +14,7 @@ export async function listTodos(searchId) {
             printTodos(todoList);
 
         } else {
-            console.log("Todo list is empty. Try 'node index.js add --help' for more information.");
+            console.error("Todo list is empty. Try 'node index.js add --help' for more information.");
         }
     } catch (e) {
         console.error(`Error trying to list the todos: ${e.message}`);
