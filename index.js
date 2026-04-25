@@ -2,6 +2,7 @@ import { Command } from 'commander';
 import {todoAdd} from "./src/actions/add.js";
 import {listTodos} from "./src/actions/list.js";
 import {removeTask} from "./src/actions/remove.js";
+import {changeStatus} from "./src/actions/status.js";
 
 const program = new Command();
 
@@ -36,15 +37,15 @@ program.command("remove")
 program.command("done")
     .description("Complete a task from the list")
     .argument("<itemId>", "id of the item to be completed")
-    .action((itemId) => {
-        console.log(itemId);
+    .action(async (itemId) => {
+        await changeStatus(itemId, true);
     });
 
 program.command("undone")
     .description("Remove the completion status of a task")
     .argument("<itemId>", "id of the item to be uncompleted")
-    .action((itemId) => {
-        console.log(itemId);
+    .action(async (itemId) => {
+        await changeStatus(itemId, false);
     });
 
 program.command("edit")
