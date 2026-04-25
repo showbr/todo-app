@@ -1,5 +1,6 @@
 import { Command } from 'commander';
 import {todoAdd} from "./src/actions/add.js";
+import {listTodos} from "./src/actions/list.js";
 
 const program = new Command();
 
@@ -19,8 +20,9 @@ program.command("add")
 
 program.command("list")
     .description("List all the items of the todo list")
-    .action(() => {
-        console.log("aa");
+    .argument("[itemId]", "id of the task to be listed")
+    .action(async (itemId) => {
+        await listTodos(itemId);
     });
 
 program.command("remove")
