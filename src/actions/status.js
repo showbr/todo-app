@@ -7,9 +7,9 @@ export async function changeStatus(id, completed) {
 
         if (!isEmpty(todoList)) {
             const todo = todoList[id];
-            let statusChanged;
+            let statusChanged = false;
             if (todo) {
-                if (completed === true) {
+                if (completed) {
                     statusChanged = completeTask(todoList, id);
                 } else {
                     statusChanged = uncompleteTask(todoList, id);

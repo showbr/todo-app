@@ -12,7 +12,7 @@ export async function addTask(name, description) {
             completedAt: null
         };
 
-        todoList[newId] = { ...newTask };
+        todoList[newId] = newTask;
 
         await writeTodo(todoList);
 

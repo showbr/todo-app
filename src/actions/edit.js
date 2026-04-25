@@ -8,22 +8,23 @@ export async function editTask(id, name, description) {
         if (!isEmpty(todoList)) {
             const todo = todoList[id];
             if (todo) {
+                let changed = false;
+
                 if (name === "") {
                     console.error("Name cannot be empty.");
                 } else if (name) {
-                    console.log(`Name changing from ${todoList[id].name} --> ${name}`);
                     todoList[id].name = name;
-                }
-                if (description !== undefined) {
-                    console.log(`Description changing from ${todoList[id].description} --> ${description}`);
-                    todoList[id].description = description;
+                    changed = true;
                 }
 
-                if (name || description !== undefined) {
-                    await writeTodo(todoList);
-                } else {
-                    console.log("No name or description found. Nothing changes.");
+                if (description !== undefined) {
+                    todoList[id].description = description;
+                    changed = true;
                 }
+
+                if (changed) await writeTodo(todoList);
+                else console.log("No name or description found. Nothing changes.");
+
             } else {
                 console.error("Invalid id. Try 'node index.js edit --help' for more information.");
             }

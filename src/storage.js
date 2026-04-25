@@ -19,7 +19,7 @@ export async function readTodo() {
             throw new Error("Todo file is corrupted. Please fix or delete it.");
         }
         else {
-            throw new Error(`An unexpected error has happened: ${e})`);
+            throw new Error(`An unexpected error has happened: ${e}`);
         }
     }
 }
