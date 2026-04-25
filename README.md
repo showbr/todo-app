@@ -30,6 +30,8 @@ node index.js <command> [options]
 | `done <id>` | Mark a task as completed |
 | `undone <id>` | Revert a task to not completed |
 | `edit <id>` | Edit a task's name or description |
+| `clear` | Remove all completed tasks |
+| `stats` | Show total, pending and completed task counts |
 
 ## Options
 
@@ -75,6 +77,12 @@ node index.js edit 1 --description "New description"
 
 # Remove a task
 node index.js remove 1
+
+# Remove all completed tasks
+node index.js clear
+
+# Check task stats
+node index.js stats
 ```
 
 ## Project Structure
@@ -84,9 +92,11 @@ todo-app/
 ├── src/
 │   ├── actions/
 │   │   ├── add.js      # Add task logic
+│   │   ├── clear.js    # Clear completed tasks logic
 │   │   ├── edit.js     # Edit task logic
 │   │   ├── list.js     # List tasks logic
 │   │   ├── remove.js   # Remove task logic
+│   │   ├── stats.js    # Stats logic
 │   │   └── status.js   # Done/undone task logic
 │   ├── storage.js      # JSON file read/write
 │   └── utils.js        # Shared utilities
@@ -104,8 +114,8 @@ Each task has the following structure:
 ```json
 {
   "1": {
-    "name": "Fazer compras",
-    "description": "Arroz, feijão, macarrão",
+    "name": "Buy groceries",
+    "description": "Rice, pasta, soda",
     "completed": false,
     "createdAt": "2026-04-25T12:00:00.000Z",
     "completedAt": null
