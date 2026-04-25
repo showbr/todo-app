@@ -18,7 +18,7 @@ export async function editTask(id, name, description) {
                 }
 
                 if (description !== undefined) {
-                    todoList[id].description = description;
+                    todoList[id].description = description || null;
                     changed = true;
                 }
 
